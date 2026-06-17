@@ -1,0 +1,146 @@
+{
+  "language": "Python",
+  "subtitle": "20 Coding Challenges \u2014 Easy to Hard",
+  "problems": [
+    {
+      "level": "Easy",
+      "title": "1. Check Palindrome String",
+      "statement": "Write a function to check if a given string is a palindrome (reads the same forwards and backwards), ignoring case.",
+      "code": "def is_palindrome(s: str) -> bool:\n    cleaned = s.lower().replace(\" \", \"\")\n    return cleaned == cleaned[::-1]\n\n\nprint(is_palindrome(\"Madam\"))      # True\nprint(is_palindrome(\"Hello\"))      # False",
+      "explanation": "We lowercase the string and strip spaces, then compare it to its reverse using Python's slice notation [::-1]. If both match, the string reads the same in both directions."
+    },
+    {
+      "level": "Easy",
+      "title": "2. Find the Largest of Three Numbers",
+      "statement": "Write a function that takes three numbers and returns the largest among them.",
+      "code": "def largest_of_three(a, b, c):\n    return max(a, b, c)\n\n\nprint(largest_of_three(4, 9, 2))   # 9",
+      "explanation": "Python's built-in max() function compares any number of arguments and returns the greatest one directly, avoiding manual if-else chains."
+    },
+    {
+      "level": "Easy",
+      "title": "3. Count Vowels in a String",
+      "statement": "Write a function that counts the number of vowels (a, e, i, o, u) in a given string.",
+      "code": "def count_vowels(s: str) -> int:\n    vowels = set(\"aeiouAEIOU\")\n    return sum(1 for ch in s if ch in vowels)\n\n\nprint(count_vowels(\"Programming\"))  # 3",
+      "explanation": "We use a set of vowels for O(1) lookup, then iterate the string with a generator expression that counts each character belonging to the vowel set."
+    },
+    {
+      "level": "Easy",
+      "title": "4. Fibonacci Sequence up to N Terms",
+      "statement": "Generate the first N terms of the Fibonacci sequence.",
+      "code": "def fibonacci(n: int):\n    sequence = [0, 1]\n    while len(sequence) < n:\n        sequence.append(sequence[-1] + sequence[-2])\n    return sequence[:n]\n\n\nprint(fibonacci(8))  # [0, 1, 1, 2, 3, 5, 8, 13]",
+      "explanation": "Starting with the base list [0, 1], each new term is the sum of the previous two. The loop keeps appending until we have n terms, then we slice to handle edge cases like n=0 or n=1."
+    },
+    {
+      "level": "Easy",
+      "title": "5. Reverse Words in a Sentence",
+      "statement": "Write a function that reverses the order of words in a sentence (not the letters).",
+      "code": "def reverse_words(sentence: str) -> str:\n    return \" \".join(sentence.split()[::-1])\n\n\nprint(reverse_words(\"Python is fun\"))  # fun is Python",
+      "explanation": "split() breaks the sentence into a list of words, [::-1] reverses that list's order, and join() stitches the words back together with single spaces."
+    },
+    {
+      "level": "Easy",
+      "title": "6. Sum of Digits of a Number",
+      "statement": "Write a function that returns the sum of all digits of a given positive integer.",
+      "code": "def sum_of_digits(n: int) -> int:\n    return sum(int(d) for d in str(n))\n\n\nprint(sum_of_digits(12345))  # 15",
+      "explanation": "Converting the number to a string lets us iterate over each character/digit. Each digit character is converted back to int and summed using Python's sum()."
+    },
+    {
+      "level": "Medium",
+      "title": "7. Check if Two Strings are Anagrams",
+      "statement": "Write a function to check whether two strings are anagrams of each other (contain the same letters in any order).",
+      "code": "def is_anagram(s1: str, s2: str) -> bool:\n    s1 = s1.replace(\" \", \"\").lower()\n    s2 = s2.replace(\" \", \"\").lower()\n    return sorted(s1) == sorted(s2)\n\n\nprint(is_anagram(\"listen\", \"silent\"))  # True\nprint(is_anagram(\"hello\", \"world\"))    # False",
+      "explanation": "Two strings are anagrams if, once sorted character by character, they become identical. We normalize case and remove spaces first, then compare the sorted character lists."
+    },
+    {
+      "level": "Medium",
+      "title": "8. Find Missing Number in an Array",
+      "statement": "Given an array containing N distinct numbers from 0 to N, find the one number missing from the array.",
+      "code": "def find_missing(nums):\n    n = len(nums)\n    expected_sum = n * (n + 1) // 2\n    return expected_sum - sum(nums)\n\n\nprint(find_missing([3, 0, 1]))        # 2\nprint(find_missing([0, 1, 2, 4]))    # 3",
+      "explanation": "The sum of all numbers 0..N is a known formula n*(n+1)/2. Subtracting the actual sum of the array from this expected sum directly yields the missing value in O(n) time."
+    },
+    {
+      "level": "Medium",
+      "title": "9. Remove Duplicates from a List Preserving Order",
+      "statement": "Write a function that removes duplicate elements from a list while preserving the original order.",
+      "code": "def remove_duplicates(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n\n\nprint(remove_duplicates([1, 2, 2, 3, 1, 4]))  # [1, 2, 3, 4]",
+      "explanation": "A set tracks items already seen for fast O(1) membership checks. We build a new list, only appending elements the first time they're encountered, which naturally preserves order."
+    },
+    {
+      "level": "Medium",
+      "title": "10. Find All Pairs Summing to a Target",
+      "statement": "Given a list of integers and a target sum, find all unique pairs of numbers that add up to the target.",
+      "code": "def find_pairs(nums, target):\n    seen = set()\n    pairs = set()\n    for num in nums:\n        complement = target - num\n        if complement in seen:\n            pairs.add((min(num, complement), max(num, complement)))\n        seen.add(num)\n    return list(pairs)\n\n\nprint(find_pairs([2, 4, 3, 5, 7, 8], 10))  # [(2, 8), (3, 7)]",
+      "explanation": "For each number, we check whether its complement (target - num) has already been seen. Storing pairs as sorted tuples in a set avoids duplicate pairs like (2,8) and (8,2)."
+    },
+    {
+      "level": "Medium",
+      "title": "11. Matrix Transpose",
+      "statement": "Write a function to compute the transpose of a given 2D matrix (rows become columns).",
+      "code": "def transpose(matrix):\n    return [list(row) for row in zip(*matrix)]\n\n\nmatrix = [[1, 2, 3], [4, 5, 6]]\nprint(transpose(matrix))  # [[1, 4], [2, 5], [3, 6]]",
+      "explanation": "zip(*matrix) unpacks each row and groups elements column-wise across all rows simultaneously, effectively swapping rows and columns. We wrap each resulting tuple in list() for a clean matrix format."
+    },
+    {
+      "level": "Medium",
+      "title": "12. Word Frequency Counter",
+      "statement": "Write a function that counts how many times each word appears in a given piece of text and returns the top 3 most common words.",
+      "code": "from collections import Counter\n\n\ndef top_words(text: str, n: int = 3):\n    words = text.lower().split()\n    counts = Counter(words)\n    return counts.most_common(n)\n\n\ntext = \"the cat sat on the mat the cat ran\"\nprint(top_words(text))  # [('the', 3), ('cat', 2), ('sat', 1)]",
+      "explanation": "Counter from the collections module builds a frequency dictionary of words in a single pass. Its most_common(n) method returns the n highest-frequency entries sorted descending, with ties broken by first occurrence."
+    },
+    {
+      "level": "Hard",
+      "title": "13. Longest Common Subsequence",
+      "statement": "Given two strings, find the length of their longest common subsequence (characters in the same relative order, not necessarily contiguous).",
+      "code": "def lcs_length(s1: str, s2: str) -> int:\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    return dp[m][n]\n\n\nprint(lcs_length(\"ABCBDAB\", \"BDCABA\"))  # 4",
+      "explanation": "This is a classic dynamic programming problem. dp[i][j] stores the LCS length of the first i characters of s1 and first j of s2. If characters match, we extend the previous diagonal result; otherwise we take the best of skipping a character from either string. Time complexity is O(m*n)."
+    },
+    {
+      "level": "Hard",
+      "title": "14. Detect Cycle in a Linked List",
+      "statement": "Given the head of a singly linked list, determine if the list contains a cycle.",
+      "code": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\n\ndef has_cycle(head) -> bool:\n    slow, fast = head, head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False\n\n\n# Build a small cyclic list for demonstration\na, b, c = Node(1), Node(2), Node(3)\na.next, b.next, c.next = b, c, a\nprint(has_cycle(a))  # True",
+      "explanation": "This uses Floyd's Tortoise and Hare algorithm. The slow pointer moves one step at a time while the fast pointer moves two. If a cycle exists, the fast pointer eventually laps the slow pointer and they meet; if not, fast reaches the end (None) first. Runs in O(n) time and O(1) space."
+    },
+    {
+      "level": "Hard",
+      "title": "15. Merge K Sorted Lists",
+      "statement": "Given k sorted lists of integers, merge them into a single sorted list.",
+      "code": "import heapq\n\n\ndef merge_k_sorted(lists):\n    heap = []\n    for i, lst in enumerate(lists):\n        if lst:\n            heapq.heappush(heap, (lst[0], i, 0))\n\n    result = []\n    while heap:\n        value, list_idx, elem_idx = heapq.heappop(heap)\n        result.append(value)\n        if elem_idx + 1 < len(lists[list_idx]):\n            next_val = lists[list_idx][elem_idx + 1]\n            heapq.heappush(heap, (next_val, list_idx, elem_idx + 1))\n\n    return result\n\n\nprint(merge_k_sorted([[1, 4, 5], [1, 3, 4], [2, 6]]))\n# [1, 1, 2, 3, 4, 4, 5, 6]",
+      "explanation": "A min-heap holds at most one candidate element from each list at a time, always exposing the smallest unmerged value. We repeatedly pop the smallest, add the next element from its source list, and continue until the heap is empty. This achieves O(N log k) time, where N is the total elements and k is the number of lists."
+    },
+    {
+      "level": "Hard",
+      "title": "16. Topological Sort of a Directed Graph",
+      "statement": "Given a directed acyclic graph (DAG), produce a valid topological ordering of its nodes.",
+      "code": "from collections import deque, defaultdict\n\n\ndef topological_sort(num_nodes, edges):\n    graph = defaultdict(list)\n    in_degree = [0] * num_nodes\n\n    for u, v in edges:\n        graph[u].append(v)\n        in_degree[v] += 1\n\n    queue = deque([node for node in range(num_nodes) if in_degree[node] == 0])\n    order = []\n\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        for neighbor in graph[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n\n    return order if len(order) == num_nodes else []  # empty if a cycle exists\n\n\nedges = [(0, 1), (0, 2), (1, 3), (2, 3)]\nprint(topological_sort(4, edges))  # [0, 1, 2, 3]",
+      "explanation": "This is Kahn's algorithm. We compute the in-degree (number of incoming edges) for every node, then repeatedly remove nodes with zero in-degree, decrementing the in-degree of their neighbors. If we process all nodes, the order is valid; if some remain unprocessed, the graph has a cycle."
+    },
+    {
+      "level": "Hard",
+      "title": "17. N-Queens Problem",
+      "statement": "Place N queens on an N x N chessboard such that no two queens threaten each other. Return the count of valid solutions.",
+      "code": "def solve_n_queens(n: int) -> int:\n    def is_safe(cols, row):\n        col = len(cols)\n        for r, c in enumerate(cols):\n            if c == col or abs(c - col) == abs(r - row):\n                return False\n        return True\n\n    def backtrack(cols):\n        if len(cols) == n:\n            return 1\n        count = 0\n        for col in range(n):\n            if is_safe(cols, col):\n                count += backtrack(cols + [col])\n        return count\n\n    return backtrack([])\n\n\nprint(solve_n_queens(6))  # 4",
+      "explanation": "We place queens row by row using backtracking. cols tracks the column chosen for each row so far. is_safe checks column conflicts and diagonal conflicts (where the row and column differences are equal). Whenever a placement is invalid, that branch is abandoned, drastically pruning the search space compared to brute force."
+    },
+    {
+      "level": "Hard",
+      "title": "18. Serialize and Deserialize a Binary Tree",
+      "statement": "Design an algorithm to serialize a binary tree into a string and deserialize that string back into the original tree structure.",
+      "code": "class TreeNode:\n    def __init__(self, val, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef serialize(root) -> str:\n    if root is None:\n        return \"#\"\n    return f\"{root.val},{serialize(root.left)},{serialize(root.right)}\"\n\n\ndef deserialize(data: str):\n    values = iter(data.split(\",\"))\n\n    def build():\n        val = next(values)\n        if val == \"#\":\n            return None\n        node = TreeNode(int(val))\n        node.left = build()\n        node.right = build()\n        return node\n\n    return build()\n\n\nroot = TreeNode(1, TreeNode(2), TreeNode(3, TreeNode(4)))\ndata = serialize(root)\nprint(data)                       # 1,2,#,#,3,4,#,#,#\nrestored = deserialize(data)\nprint(restored.right.left.val)    # 4",
+      "explanation": "Serialization performs a pre-order traversal (root, left, right), using '#' as a sentinel for null children, joined into a comma-separated string. Deserialization reverses this by consuming tokens in the same pre-order sequence using an iterator, rebuilding each node and recursively attaching its children."
+    },
+    {
+      "level": "Hard",
+      "title": "19. Find Median from a Data Stream",
+      "statement": "Design a data structure that supports adding numbers one at a time and finding the median of all numbers added so far, efficiently.",
+      "code": "import heapq\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.small = []  # max-heap (inverted as negatives)\n        self.large = []  # min-heap\n\n    def add_num(self, num: int) -> None:\n        heapq.heappush(self.small, -num)\n        heapq.heappush(self.large, -heapq.heappop(self.small))\n        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))\n\n    def find_median(self) -> float:\n        if len(self.small) > len(self.large):\n            return -self.small[0]\n        return (-self.small[0] + self.large[0]) / 2\n\n\nmf = MedianFinder()\nfor n in [5, 15, 1, 3]:\n    mf.add_num(n)\nprint(mf.find_median())  # 4.0",
+      "explanation": "We maintain two heaps: 'small' (a max-heap, simulated by negating values) holding the lower half of numbers, and 'large' (a min-heap) holding the upper half. After every insertion we rebalance so both heaps differ in size by at most one. The median is then either the top of the larger heap, or the average of both tops when sizes are equal."
+    },
+    {
+      "level": "Hard",
+      "title": "20. Word Ladder (Shortest Transformation Sequence)",
+      "statement": "Given a start word, an end word, and a dictionary of valid words, find the length of the shortest transformation sequence where each step changes exactly one letter and every intermediate word must exist in the dictionary.",
+      "code": "from collections import deque\n\n\ndef word_ladder_length(begin_word, end_word, word_list):\n    word_set = set(word_list)\n    if end_word not in word_set:\n        return 0\n\n    queue = deque([(begin_word, 1)])\n    visited = {begin_word}\n\n    while queue:\n        word, steps = queue.popleft()\n        if word == end_word:\n            return steps\n\n        for i in range(len(word)):\n            for c in \"abcdefghijklmnopqrstuvwxyz\":\n                candidate = word[:i] + c + word[i + 1:]\n                if candidate in word_set and candidate not in visited:\n                    visited.add(candidate)\n                    queue.append((candidate, steps + 1))\n\n    return 0\n\n\nwords = [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"]\nprint(word_ladder_length(\"hit\", \"cog\", words))  # 5",
+      "explanation": "This is a shortest-path problem solved with BFS, since BFS naturally finds the minimum number of steps in an unweighted graph. From each word we generate every possible one-letter variation, and if that variation exists in the dictionary and hasn't been visited, we enqueue it with an incremented step count. The first time we dequeue the end_word, its step count is the answer."
+    }
+  ]
+}

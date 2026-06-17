@@ -1,0 +1,146 @@
+{
+  "language": "SQL",
+  "subtitle": "20 Coding Challenges \u2014 Easy to Hard",
+  "problems": [
+    {
+      "level": "Easy",
+      "title": "1. Select All Employees in a Department",
+      "statement": "Given a table Employees(id, name, department, salary), retrieve all employees who work in the 'Sales' department.",
+      "code": "SELECT id, name, department, salary\nFROM Employees\nWHERE department = 'Sales';",
+      "explanation": "A simple WHERE clause filters rows where the department column exactly matches the string 'Sales'. This is the most basic form of row filtering in SQL."
+    },
+    {
+      "level": "Easy",
+      "title": "2. Find Employees with Salary Above a Threshold",
+      "statement": "From the Employees table, find all employees earning more than 50000.",
+      "code": "SELECT name, salary\nFROM Employees\nWHERE salary > 50000\nORDER BY salary DESC;",
+      "explanation": "The WHERE clause filters on a numeric comparison, and ORDER BY salary DESC sorts the result so the highest earners appear first."
+    },
+    {
+      "level": "Easy",
+      "title": "3. Count Total Number of Employees",
+      "statement": "Write a query to count the total number of employees in the Employees table.",
+      "code": "SELECT COUNT(*) AS total_employees\nFROM Employees;",
+      "explanation": "COUNT(*) is an aggregate function that returns the number of rows in the table (or matching the WHERE clause, if present). The AS keyword gives the result column a readable alias."
+    },
+    {
+      "level": "Easy",
+      "title": "4. List Distinct Departments",
+      "statement": "Write a query to list all unique department names from the Employees table.",
+      "code": "SELECT DISTINCT department\nFROM Employees;",
+      "explanation": "DISTINCT removes duplicate values from the result set, so each department name appears only once even if many employees share it."
+    },
+    {
+      "level": "Easy",
+      "title": "5. Find Employees Whose Name Starts with 'A'",
+      "statement": "Retrieve all employees whose name starts with the letter 'A'.",
+      "code": "SELECT name\nFROM Employees\nWHERE name LIKE 'A%';",
+      "explanation": "LIKE performs pattern matching. The % wildcard matches zero or more characters, so 'A%' matches any string that begins with 'A' followed by anything."
+    },
+    {
+      "level": "Easy",
+      "title": "6. Get the Top 5 Highest Paid Employees",
+      "statement": "Write a query to return the 5 highest-paid employees.",
+      "code": "SELECT name, salary\nFROM Employees\nORDER BY salary DESC\nLIMIT 5;",
+      "explanation": "ORDER BY salary DESC sorts employees from highest to lowest salary, and LIMIT 5 restricts the output to just the first 5 rows of that sorted result."
+    },
+    {
+      "level": "Medium",
+      "title": "7. Average Salary per Department",
+      "statement": "Write a query to calculate the average salary for each department.",
+      "code": "SELECT department, AVG(salary) AS avg_salary\nFROM Employees\nGROUP BY department\nORDER BY avg_salary DESC;",
+      "explanation": "GROUP BY groups rows sharing the same department value into buckets, and AVG(salary) computes the average within each bucket. The result is one row per department, sorted by average salary descending."
+    },
+    {
+      "level": "Medium",
+      "title": "8. Departments with More Than 5 Employees",
+      "statement": "Find departments that have more than 5 employees.",
+      "code": "SELECT department, COUNT(*) AS employee_count\nFROM Employees\nGROUP BY department\nHAVING COUNT(*) > 5;",
+      "explanation": "HAVING filters groups after aggregation (unlike WHERE, which filters rows before grouping). Here it keeps only departments whose employee count exceeds 5."
+    },
+    {
+      "level": "Medium",
+      "title": "9. Employees Earning More Than Their Department's Average",
+      "statement": "Find all employees who earn more than the average salary of their own department.",
+      "code": "SELECT e.name, e.department, e.salary\nFROM Employees e\nJOIN (\n    SELECT department, AVG(salary) AS avg_salary\n    FROM Employees\n    GROUP BY department\n) dept_avg\nON e.department = dept_avg.department\nWHERE e.salary > dept_avg.avg_salary;",
+      "explanation": "A subquery first computes the average salary per department. We then join this back to the original Employees table on department, and filter to keep only rows where an individual's salary exceeds their department's average."
+    },
+    {
+      "level": "Medium",
+      "title": "10. Second Highest Salary",
+      "statement": "Write a query to find the second highest salary in the Employees table, without using LIMIT/OFFSET tricks that fail on ties.",
+      "code": "SELECT MAX(salary) AS second_highest_salary\nFROM Employees\nWHERE salary < (SELECT MAX(salary) FROM Employees);",
+      "explanation": "The inner subquery finds the overall maximum salary. The outer query then finds the maximum salary among all rows strictly less than that value, which correctly gives the second-highest distinct salary even if multiple employees share the top salary."
+    },
+    {
+      "level": "Medium",
+      "title": "11. Employees and Their Managers (Self Join)",
+      "statement": "Given Employees(id, name, manager_id), list each employee along with their manager's name.",
+      "code": "SELECT e.name AS employee_name, m.name AS manager_name\nFROM Employees e\nLEFT JOIN Employees m\nON e.manager_id = m.id;",
+      "explanation": "This is a self join: the Employees table is joined to itself, treating one copy (e) as employees and the other (m) as their managers. A LEFT JOIN ensures employees without a manager (e.g., the CEO, where manager_id is NULL) still appear in the result, with manager_name as NULL."
+    },
+    {
+      "level": "Medium",
+      "title": "12. Find Duplicate Email Addresses",
+      "statement": "Given a Users table with an email column, find all email addresses that appear more than once.",
+      "code": "SELECT email, COUNT(*) AS occurrences\nFROM Users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+      "explanation": "Grouping by email collapses all rows with the same email into one group, and COUNT(*) tells us how many rows fell into each group. HAVING then filters out groups (emails) that occurred only once, leaving just the duplicates."
+    },
+    {
+      "level": "Hard",
+      "title": "13. Running Total of Sales per Day",
+      "statement": "Given a Sales(sale_date, amount) table, calculate a running cumulative total of sales ordered by date.",
+      "code": "SELECT\n    sale_date,\n    amount,\n    SUM(amount) OVER (ORDER BY sale_date) AS running_total\nFROM Sales\nORDER BY sale_date;",
+      "explanation": "This uses a window function. SUM(amount) OVER (ORDER BY sale_date) computes a cumulative sum across rows ordered by date, without collapsing rows into groups the way a normal GROUP BY would. Each row shows the total of all sales up to and including that date."
+    },
+    {
+      "level": "Hard",
+      "title": "14. Rank Employees by Salary Within Each Department",
+      "statement": "For each department, rank employees by salary from highest to lowest, allowing ties to share the same rank.",
+      "code": "SELECT\n    name,\n    department,\n    salary,\n    RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank\nFROM Employees;",
+      "explanation": "PARTITION BY department restarts the ranking calculation independently for each department, while ORDER BY salary DESC determines the ranking order within each partition. RANK() assigns the same rank to tied salaries and skips the next rank number accordingly (e.g., 1, 2, 2, 4)."
+    },
+    {
+      "level": "Hard",
+      "title": "15. Find Consecutive Days with Login Activity",
+      "statement": "Given a Logins(user_id, login_date) table, find users who logged in on at least 3 consecutive days.",
+      "code": "WITH ranked AS (\n    SELECT\n        user_id,\n        login_date,\n        login_date - (ROW_NUMBER() OVER (\n            PARTITION BY user_id ORDER BY login_date\n        )) * INTERVAL '1 day' AS grp\n    FROM Logins\n)\nSELECT user_id, MIN(login_date) AS streak_start, COUNT(*) AS streak_length\nFROM ranked\nGROUP BY user_id, grp\nHAVING COUNT(*) >= 3;",
+      "explanation": "This is the classic 'group consecutive dates' trick. Subtracting a row number (in days) from the login_date produces an identical 'grp' value for every row that is part of one unbroken consecutive streak, because the date increases by exactly 1 each time alongside the row number. Grouping by user and grp then lets us measure streak length with COUNT(*), keeping only streaks of 3 or more days."
+    },
+    {
+      "level": "Hard",
+      "title": "16. Pivot Sales Data by Month",
+      "statement": "Given a Sales(month, category, amount) table, transform it so each category becomes a column and rows represent months (a pivot table).",
+      "code": "SELECT\n    month,\n    SUM(CASE WHEN category = 'Electronics' THEN amount ELSE 0 END) AS electronics,\n    SUM(CASE WHEN category = 'Clothing' THEN amount ELSE 0 END) AS clothing,\n    SUM(CASE WHEN category = 'Groceries' THEN amount ELSE 0 END) AS groceries\nFROM Sales\nGROUP BY month\nORDER BY month;",
+      "explanation": "Standard SQL doesn't have a universal PIVOT keyword, so this is achieved with conditional aggregation: a CASE expression inside SUM() only adds the amount when the category matches, effectively creating one column per category. Grouping by month then produces one row per month with all category totals side by side."
+    },
+    {
+      "level": "Hard",
+      "title": "17. Find the Nth Highest Salary Using Window Functions",
+      "statement": "Write a query that returns the Nth highest distinct salary (e.g., the 3rd highest) using a window function instead of nested subqueries.",
+      "code": "WITH ranked_salaries AS (\n    SELECT\n        salary,\n        DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n    FROM Employees\n)\nSELECT DISTINCT salary\nFROM ranked_salaries\nWHERE rnk = 3;",
+      "explanation": "DENSE_RANK() assigns ranks to salaries in descending order without leaving gaps for ties (unlike RANK()), so the 3rd highest distinct salary always gets rank 3 regardless of how many employees share the top two salaries. Filtering WHERE rnk = 3 then isolates that exact salary value."
+    },
+    {
+      "level": "Hard",
+      "title": "18. Identify Gaps in a Sequence of IDs",
+      "statement": "Given an Orders table with an order_id column, find all missing order_id values within the existing range (gaps in the sequence).",
+      "code": "WITH bounds AS (\n    SELECT MIN(order_id) AS min_id, MAX(order_id) AS max_id FROM Orders\n),\nall_ids AS (\n    SELECT generate_series(min_id, max_id) AS id FROM bounds\n)\nSELECT a.id AS missing_order_id\nFROM all_ids a\nLEFT JOIN Orders o ON a.id = o.order_id\nWHERE o.order_id IS NULL;",
+      "explanation": "We first find the minimum and maximum order_id to establish the full expected range. generate_series produces every integer in that range as a temporary table. A LEFT JOIN against the real Orders table then reveals which generated IDs have no matching row \u2014 those are exactly the gaps in the sequence."
+    },
+    {
+      "level": "Hard",
+      "title": "19. Calculate Year-over-Year Growth",
+      "statement": "Given a Revenue(year, total_revenue) table, calculate the percentage growth in revenue compared to the previous year.",
+      "code": "SELECT\n    year,\n    total_revenue,\n    LAG(total_revenue) OVER (ORDER BY year) AS previous_year_revenue,\n    ROUND(\n        (total_revenue - LAG(total_revenue) OVER (ORDER BY year)) * 100.0\n        / LAG(total_revenue) OVER (ORDER BY year),\n        2\n    ) AS growth_percentage\nFROM Revenue\nORDER BY year;",
+      "explanation": "LAG(total_revenue) OVER (ORDER BY year) looks back one row (the previous year, since rows are ordered by year) and brings that value into the current row without needing a self join. We then compute percentage growth as (current - previous) / previous * 100, rounding to 2 decimal places for readability."
+    },
+    {
+      "level": "Hard",
+      "title": "20. Find the Most Recent Transaction per Customer",
+      "statement": "Given a Transactions(customer_id, transaction_date, amount) table, find each customer's single most recent transaction.",
+      "code": "WITH ranked_transactions AS (\n    SELECT\n        customer_id,\n        transaction_date,\n        amount,\n        ROW_NUMBER() OVER (\n            PARTITION BY customer_id\n            ORDER BY transaction_date DESC\n        ) AS rn\n    FROM Transactions\n)\nSELECT customer_id, transaction_date, amount\nFROM ranked_transactions\nWHERE rn = 1;",
+      "explanation": "PARTITION BY customer_id restarts row numbering for each customer separately, and ORDER BY transaction_date DESC means the most recent transaction always gets row number 1 within its partition. Filtering WHERE rn = 1 leaves exactly one row per customer: their latest transaction. This pattern is more efficient and reliable than a correlated subquery for the same task."
+    }
+  ]
+}
